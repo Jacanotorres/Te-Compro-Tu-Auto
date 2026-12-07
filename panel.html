@@ -40,6 +40,7 @@
     <div class="panel-tabs">
       <button class="panel-tab active" data-tab="inventario">Inventario</button>
       <button class="panel-tab" data-tab="inmuebles">Inmuebles</button>
+      <button class="panel-tab" data-tab="chats">Chats <span class="chat-badge" id="chats-badge" hidden></span></button>
       <button class="panel-tab" data-tab="equipo" id="tab-btn-equipo" hidden>Equipo</button>
       <button class="panel-tab" data-tab="clientes" id="tab-btn-clientes" hidden>Clientes felices</button>
       <button class="panel-tab" data-tab="galeria" id="tab-btn-galeria" hidden>Galería</button>
@@ -176,6 +177,14 @@
       </div>
     </div>
 
+    <!-- ===================== CHATS (bot de WhatsApp) ===================== -->
+    <div class="panel-section" id="tab-chats">
+      <div class="panel-card">
+        <h3 style="margin:0;">Chats de WhatsApp</h3>
+        <div id="chats-root"></div>
+      </div>
+    </div>
+
     <!-- ===================== EQUIPO ===================== -->
     <div class="panel-section" id="tab-equipo">
       <div class="panel-card">
@@ -248,6 +257,7 @@
 <script src="assets/js/auth.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/inmuebles.js"></script>
+<script src="assets/js/chats.js"></script>
 <script>
 (async function(){
   const profile = await requireRole(["admin","asesor"]);
@@ -1222,6 +1232,9 @@
 
     return { render: render, setStatus: setStatus };
   })();
+
+  /* ---------- Chats del bot ---------- */
+  initChats({ client: supabaseClient, root: document.getElementById("chats-root"), badge: document.getElementById("chats-badge") });
 
   /* ---------- Carga inicial ---------- */
   await loadVehicles();
