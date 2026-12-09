@@ -1292,3 +1292,54 @@ header.site .wrap{padding:6px 10px 6px 18px;}
   .chat-back{display:inline-flex;}
   .chat-msg{max-width:92%;}
 }
+
+/* ---------- Panel: formulario de vehículo por pasos, con vista previa ---------- */
+.veh-editor{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start;margin-top:16px;}
+.form-section{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 6px;min-width:0;}
+.form-section legend{float:left;width:100%;display:flex;align-items:center;gap:10px;padding:0;margin-bottom:14px;font-family:var(--font-display);font-weight:500;font-size:14px;letter-spacing:0.6px;color:var(--cream);}
+.form-section legend + *{clear:both;}
+.form-section legend span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,0.28);color:var(--yellow);font-size:12px;}
+.form-section .form-grid{margin-top:0;}
+.price-hint{margin:6px 0 0;font-size:14px;color:var(--yellow);min-height:1em;}
+.price-hint:empty{display:none;}
+.veh-preview{position:sticky;top:96px;}
+.veh-preview-label{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted-on-dark);margin:22px 0 10px;}
+.veh-preview .vehicle-card{cursor:default;}
+.veh-preview .vehicle-card:hover{border-color:var(--line);}
+.veh-preview .vehicle-card:hover .vehicle-photo img{transform:none;}
+.veh-progress{margin-top:14px;}
+.veh-progress-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;}
+.veh-progress-bar span{display:block;height:100%;width:0;background:#6FCF97;transition:width .25s ease;}
+.veh-progress p{margin:8px 0 0;font-size:13px;color:var(--muted-on-dark);}
+@media (max-width:900px){
+  .veh-editor{grid-template-columns:1fr;gap:8px;}
+  .veh-preview{position:static;max-width:340px;}
+}
+
+/* Portada junto a la placa en la tabla del inventario */
+.plate-cell{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
+.plate-thumb-btn{padding:0;border:0;background:none;cursor:pointer;line-height:0;flex-shrink:0;}
+.plate-thumb{display:block;width:68px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#161618;}
+.plate-thumb-empty{display:flex;align-items:center;justify-content:center;line-height:1.2;font-size:10.5px;color:var(--muted-on-dark);font-family:var(--font-body);white-space:normal;text-align:center;}
+
+/* Mensaje al guardar */
+.panel-toast{
+  position:fixed;left:50%;bottom:28px;z-index:200;max-width:min(520px,calc(100vw - 32px));width:max-content;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;cursor:pointer;
+  background:#F4F4F1;color:#0B0B0C;border-radius:14px;padding:14px 20px 14px 22px;
+  border-left:5px solid #2E9E5B;box-shadow:0 16px 40px rgba(0,0,0,0.5);font-weight:500;font-size:15px;line-height:1.4;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.panel-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.panel-toast-warn{border-left-color:#C98A12;}
+.panel-toast-error{border-left-color:#C8352A;}
+.panel-table tr.row-saved{animation:row-saved 2.6s ease;}
+@keyframes row-saved{0%,55%{background:rgba(111,207,151,0.18);}100%{background:transparent;}}
+.cell-year{display:block;font-size:12.5px;font-weight:400;color:var(--muted-on-dark);}
+@media (min-width:701px){
+  #vehicles-tbody td{padding-left:8px;padding-right:8px;}
+  #vehicles-tbody .panel-actions{flex-direction:column;align-items:stretch;gap:6px;}
+}
+@media (max-width:700px){
+  #vehicles-tbody td[data-label="Placa"]{display:flex;align-items:center;gap:8px;}
+}
