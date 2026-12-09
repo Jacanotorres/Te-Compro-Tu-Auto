@@ -25,6 +25,8 @@ function normalizeVehicle(row){
     combustible: row.combustible,
     color: row.color,
     cilindraje: row.cilindraje,
+    transmision: row.transmision || "",
+    descripcion: row.descripcion || "",
     placa: row.placa,
     soatVence: row.soat_vence,
     tecnoVence: row.tecno_vence,

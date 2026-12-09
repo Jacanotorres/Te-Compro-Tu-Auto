@@ -46,6 +46,45 @@ function formatKm(n){
   return n.toLocaleString("es-CO") + " km";
 }
 
+/* SOAT y tecnomecánica. El panel guarda una fecha ("AAAA-MM-DD"; los datos viejos
+   usan "AAAA/MM/DD"), "VENCIDO" (sin fecha) o "N/A" (no aplica).
+   daysUntil() cuenta los días que faltan desde hoy (negativo si ya venció). */
+function parseISODate(value){
+  const m = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/.exec(String(value || "").trim());
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+function daysUntil(value){
+  const d = parseISODate(value);
+  if(!d) return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Math.round((d - today) / 86400000);
+}
+function formatDateLong(value){
+  const d = parseISODate(value);
+  return d ? d.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }) : "";
+}
+/* Estado para el color: "ok" (más de 30 días), "pronto" (30 o menos), "vencido",
+   "na" (no aplica) o "" (sin dato) */
+function vigenciaEstado(value){
+  const text = String(value || "").trim().toUpperCase();
+  if(text === "N/A") return "na";
+  if(text === "VENCIDO") return "vencido";
+  const n = daysUntil(value);
+  if(n === null) return "";
+  return n < 0 ? "vencido" : (n <= 30 ? "pronto" : "ok");
+}
+/* Texto corto: "Faltan 140 días", "Vence hoy", "Vencido hace 3 días", "Vencido", "No aplica" */
+function vigenciaTexto(value){
+  const estado = vigenciaEstado(value);
+  if(estado === "na") return "No aplica";
+  const n = daysUntil(value);
+  if(n === null) return estado === "vencido" ? "Vencido" : "";
+  if(n > 1) return "Faltan " + n + " días";
+  if(n === 1) return "Falta 1 día";
+  if(n === 0) return "Vence hoy";
+  return "Vencido hace " + (-n) + (n === -1 ? " día" : " días");
+}
+
 /* Logos de marca (assets/img/marcas/, en blanco). Se busca por el nombre de la
    marca sin tildes, espacios ni guiones ("Mercedes-Benz" -> "mercedesbenz").
    Para agregar una marca nueva: guarda su logo en esa carpeta y súmalo aquí.

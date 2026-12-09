@@ -685,9 +685,9 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-on-dark);paddi
   .panel-photos .panel-photo .make-cover{opacity:0;transition:opacity .15s ease;}
   .panel-photos .panel-photo:hover .make-cover, .panel-photos .panel-photo .make-cover:focus-visible{opacity:1;}
 }
-#vehicle-photos-list .panel-photo:first-child{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow);}
-#vehicle-photos-list .panel-photo:first-child .cover-badge{display:block;}
-#vehicle-photos-list .panel-photo:first-child .make-cover{display:none;}
+#vehicle-photos-list .panel-photo:first-child, #property-photos-list .panel-photo:first-child{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow);}
+#vehicle-photos-list .panel-photo:first-child .cover-badge, #property-photos-list .panel-photo:first-child .cover-badge{display:block;}
+#vehicle-photos-list .panel-photo:first-child .make-cover, #property-photos-list .panel-photo:first-child .make-cover{display:none;}
 .panel-photos .sortable-ghost{opacity:0.3;}
 .panel-photos .sortable-chosen{cursor:grabbing;}
 
@@ -1207,6 +1207,47 @@ header.site .wrap{padding:6px 10px 6px 18px;}
 .property-admin{display:block;margin-top:6px;font-size:13.5px;color:var(--muted-on-dark);}
 .property-description{color:var(--charcoal);white-space:pre-line;line-height:1.7;}
 .veh-sticky-price strong .per-month{font-size:11px;}
+
+/* ---------- Ficha: bloques de información, SOAT y tecnomecánica ---------- */
+.veh-block{margin-top:44px;}
+.veh-block h2{font-size:20px;margin-bottom:16px;}
+.veh-desc{color:var(--charcoal);white-space:pre-line;line-height:1.7;}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.doc-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px 26px;overflow:hidden;}
+.doc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#6FCF97;}
+.doc-card.doc-pronto::before{background:#E8B84A;}
+.doc-card.doc-vencido::before{background:#FF6B5B;}
+.doc-card.doc-na::before{background:#5a5a58;}
+.doc-name{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted-on-dark);margin:0;}
+.doc-days{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 4px;}
+.doc-days strong{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.1;color:var(--cream);}
+.doc-days span{font-size:14px;color:var(--charcoal);}
+.doc-pronto .doc-days strong{color:#E8B84A;}
+.doc-vencido .doc-days strong{color:#FF6B5B;}
+.doc-na .doc-days strong{color:var(--muted-on-dark);font-size:26px;}
+.doc-date{font-size:13.5px;color:var(--muted-on-dark);margin:0;}
+@media (max-width:560px){ .doc-grid{grid-template-columns:1fr;} .doc-days strong{font-size:30px;} }
+/* En el panel: la vigencia con color en la tabla */
+.vigencia{font-weight:500;}
+.vigencia-ok{color:#6FCF97;}
+.vigencia-pronto{color:#E8B84A;}
+.vigencia-vencido{color:#FF6B5B;}
+.vigencia-na{color:var(--muted-on-dark);}
+.panel-card input[type="date"]{color-scheme:dark;}
+.panel-card select{
+  width:100%;padding:12px 14px;border:1px solid var(--hair);border-radius:10px;
+  font-family:var(--font-body);font-size:15px;background:var(--ink);color:var(--cream);
+}
+.panel-card textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--hair);border-radius:10px;resize:vertical;min-height:110px;
+  font-family:var(--font-body);font-size:15px;background:var(--ink);color:var(--cream);
+}
+.panel-card textarea::placeholder{color:var(--dim-on-dark);}
+.panel-card textarea:focus,.panel-card select:focus,.panel-card input:focus{border-color:rgba(255,255,255,0.45);outline:none;}
+.panel-card select option{background:#111;color:var(--cream);}
+
+/* Botón "×" de las fotos del panel: rojo más oscuro para que se lea el símbolo */
+.panel-photo .rm{background:#C8352A;color:#fff;font-weight:700;}
 
 /* ---------- Panel: chats del bot de WhatsApp ---------- */
 .chat-badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center;}

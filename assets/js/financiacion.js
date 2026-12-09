@@ -107,7 +107,7 @@
     const v = vehicles.find(function(x){ return x.id === id; });
     if(!v) return;
     el.vehiculo.value = v.id;
-    state.vehiculo = v.marca + " " + v.linea + " " + v.modelo + " (placa " + v.placa + ")";
+    state.vehiculo = v.marca + " " + v.linea + " " + v.modelo;
     state.valor = v.precio;
     el.valor.value = groupDigits(v.precio);
     render();

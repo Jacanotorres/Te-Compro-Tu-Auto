@@ -7,10 +7,37 @@ function specRow(label, value){
   return "<tr><td>" + label + "</td><td>" + value + "</td></tr>";
 }
 
-function vigenciaLabel(value){
-  if(value === "N/A") return "N/A";
-  if(value === "VENCIDO") return '<span style="color:var(--red);font-weight:800;">Vencido</span>';
-  return "Vence " + value;
+/* Apartado de SOAT y tecnomecánica: cuántos días faltan (se calcula el día en
+   que se ve la página), en verde, amarillo (30 días o menos) o rojo si venció. */
+function documentosHTML(v){
+  const docs = [
+    { nombre: "SOAT", valor: v.soatVence },
+    { nombre: "Tecnomecánica", valor: v.tecnoVence }
+  ].filter(function(d){ return vigenciaEstado(d.valor) !== ""; });
+  if(!docs.length) return "";
+
+  return '<div class="veh-block">' +
+    '<h2>SOAT y tecnomecánica</h2>' +
+    '<div class="doc-grid">' + docs.map(function(d){
+      const estado = vigenciaEstado(d.valor);
+      const n = daysUntil(d.valor);
+      let big, label, date;
+      if(estado === "na"){
+        big = "N/A"; label = "no aplica"; date = "Este vehículo no requiere este documento.";
+      } else if(n === null){
+        big = "Vencido"; label = ""; date = "Sin fecha registrada.";
+      } else {
+        big = String(Math.abs(n));
+        label = n > 0 ? (n === 1 ? "día restante" : "días restantes") : (n === 0 ? "vence hoy" : (n === -1 ? "día vencido" : "días vencido"));
+        date = (n < 0 ? "Venció el " : "Vence el ") + formatDateLong(d.valor);
+      }
+      return '<div class="doc-card doc-' + estado + '">' +
+        '<p class="doc-name">' + d.nombre + '</p>' +
+        '<p class="doc-days"><strong>' + big + '</strong>' + (label ? '<span>' + label + '</span>' : '') + '</p>' +
+        '<p class="doc-date">' + date + '</p>' +
+      '</div>';
+    }).join("") + '</div>' +
+  '</div>';
 }
 
 async function renderVehicleDetail(){
@@ -55,7 +82,7 @@ async function renderVehicleDetail(){
   if(v.oportunidad) badges += '<span class="tag tag-oportunidad">Oportunidad</span>';
   if(v.destacado) badges += '<span class="tag tag-nuevo">Recién llegado</span>';
 
-  const waText = "Hola, quiero más información del " + v.marca + " " + v.linea + " " + v.modelo + " (placa " + v.placa + ")";
+  const waText = "Hola, quiero más información del " + v.marca + " " + v.linea + " " + v.modelo;
 
   root.innerHTML =
     '<div class="veh-detail">' +
@@ -74,22 +101,28 @@ async function renderVehicleDetail(){
           '<div class="veh-price-wrap">' + oldPriceHTML + '<span class="veh-price">' + formatPrice(v.precio) + '</span></div>' +
         '</div>' +
 
-        '<div style="margin-top:44px;">' +
-          '<h2 style="font-size:20px;margin-bottom:16px;">Información del vehículo</h2>' +
+        '<div class="veh-block">' +
+          '<h2>Información del vehículo</h2>' +
           '<table class="spec-table">' +
             specRow("Marca", v.marca) +
             specRow("Línea", v.linea) +
             specRow("Versión", v.version) +
-            specRow("Modelo", v.modelo) +
+            specRow("Año", v.modelo) +
             specRow("Kilometraje", formatKm(v.km)) +
             specRow("Combustible", v.combustible) +
             specRow("Color", v.color) +
             specRow("Cilindraje", v.cilindraje) +
-            specRow("Placa", v.placa) +
-            specRow("SOAT", vigenciaLabel(v.soatVence)) +
-            specRow("Revisión técnico-mecánica", vigenciaLabel(v.tecnoVence)) +
+            specRow("Transmisión", v.transmision) +
+            specRow("Último dígito de la placa", v.placa ? String(v.placa).trim().slice(-1) : "") +
           '</table>' +
         '</div>' +
+
+        documentosHTML(v) +
+
+        /* La descripción (accesorios y demás) va al final, después de los datos */
+        (v.descripcion
+          ? '<div class="veh-block"><h2>Accesorios y descripción</h2><p class="veh-desc" id="veh-desc"></p></div>'
+          : "") +
       '</div>' +
 
       '<aside class="veh-sidebar">' +
@@ -109,6 +142,10 @@ async function renderVehicleDetail(){
         '<p style="margin-top:16px;margin-bottom:0;font-size:13.5px;">Uno de nuestros asesores puede darte más información, enviarte fotos adicionales o ayudarte a programar una visita.</p>' +
       '</aside>' +
     '</div>';
+
+  /* La descripción es texto libre del panel: se pone como texto, no como HTML */
+  const desc = document.getElementById("veh-desc");
+  if(desc) desc.textContent = v.descripcion;
 
   if(fotos.length > 1){
     const mainPhoto = document.getElementById("veh-main-photo");
